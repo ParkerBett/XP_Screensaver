@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://bp0kg2k1y3c43"]
+
+[ext_resource type="PackedScene" uid="uid://d4l6hgg5jomny" path="res://scenes/logo.scn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://i7q00kkx2gti" path="res://assets/images/xp-background.png" id="1_sugp2"]
+[ext_resource type="Script" uid="uid://deib3amyssvcd" path="res://scripts/spawn_point.gd" id="2_0wfyh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_redmh"]
+size = Vector2(1451, 24.000118)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_574r7"]
+size = Vector2(808.625, 29.00001)
+
+[node name="main" type="Node2D" unique_id=86108399]
+
+[node name="Background" type="Control" parent="." unique_id=1796774353]
+custom_minimum_size = Vector2(1440, 810)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Texture" type="TextureRect" parent="Background" unique_id=340659915]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_sugp2")
+expand_mode = 2
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="logo" parent="." unique_id=1962335588 node_paths=PackedStringArray("starting_position_markers") instance=ExtResource("1_o5qli")]
+position = Vector2(719, 397)
+SPEED = 200
+starting_position_markers = [NodePath("../Markers/Top_Left"), NodePath("../Markers/Top_Right"), NodePath("../Markers/Bottom_Left"), NodePath("../Markers/Bottom_Right")]
+
+[node name="Walls" type="Node2D" parent="." unique_id=1995353930]
+
+[node name="Top" type="StaticBody2D" parent="Walls" unique_id=546476299]
+position = Vector2(720, 0)
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Top" unique_id=646422289]
+position = Vector2(0, -10)
+rotation = -3.1415925
+shape = SubResource("RectangleShape2D_redmh")
+
+[node name="Bottom" type="StaticBody2D" parent="Walls" unique_id=2027043889]
+position = Vector2(720, 810)
+rotation = 3.1415927
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Bottom" unique_id=1452411671]
+position = Vector2(0, -10)
+rotation = -3.1415925
+shape = SubResource("RectangleShape2D_redmh")
+
+[node name="Left" type="StaticBody2D" parent="Walls" unique_id=2082103260]
+position = Vector2(0, 395)
+rotation = -1.5707964
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Left" unique_id=551156113]
+position = Vector2(0, -13)
+rotation = -3.1415925
+shape = SubResource("RectangleShape2D_574r7")
+
+[node name="Right" type="StaticBody2D" parent="Walls" unique_id=1105537485]
+position = Vector2(1440, 395)
+rotation = 1.5707964
+collision_mask = 2
+
+[node name="Collision" type="CollisionShape2D" parent="Walls/Right" unique_id=2122313560]
+position = Vector2(0, -15)
+rotation = -3.1415925
+shape = SubResource("RectangleShape2D_574r7")
+
+[node name="Markers" type="Node2D" parent="." unique_id=1479088233]
+
+[node name="Top_Left" type="Marker2D" parent="Markers" unique_id=1101363760]
+position = Vector2(150, 100)
+script = ExtResource("2_0wfyh")
+starting_direction = 3
+metadata/_custom_type_script = "uid://deib3amyssvcd"
+
+[node name="Top_Right" type="Marker2D" parent="Markers" unique_id=1878521922]
+position = Vector2(1290, 100)
+script = ExtResource("2_0wfyh")
+starting_direction = 2
+metadata/_custom_type_script = "uid://deib3amyssvcd"
+
+[node name="Bottom_Left" type="Marker2D" parent="Markers" unique_id=203063509]
+position = Vector2(150, 710)
+script = ExtResource("2_0wfyh")
+starting_direction = 1
+metadata/_custom_type_script = "uid://deib3amyssvcd"
+
+[node name="Bottom_Right" type="Marker2D" parent="Markers" unique_id=1919704961]
+position = Vector2(1290, 710)
+script = ExtResource("2_0wfyh")
+metadata/_custom_type_script = "uid://deib3amyssvcd"
